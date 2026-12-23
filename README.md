@@ -7,7 +7,7 @@
 | 期数 | 主题 | 核心分享材料 | 目录入口 |
 | :--- | :--- | :--- | :--- |
 | **EP01** | **MCP Apps (SEP-1865)**：从「只吐文字」到「弹出交互 App」 | 1. 三层分工高清架构图<br>2. 双向通信 6 个核心 JSON-RPC 方法速查表<br>3. 国内可跑通最小 Demo 骨架 & 安全避坑 Checklist | [episodes/ep01-mcp-apps](./episodes/ep01-mcp-apps/) |
-| **EP02** | **Harness Engineering**（筹备中） | 即将上线 | — |
+| **EP02** | **Harness Engineering**：同模型从 Top 30 飙进 Top 5 的底层架构 | 1. Model / MCP / Skill / Harness 全景关系高清图<br>2. 工业级 Harness 5 大组件与避坑速查表<br>3. 高分 `AGENTS.md` 极简瘦身模板 & 确定性门禁脚本 | [episodes/ep02-harness-engineering](./episodes/ep02-harness-engineering/) |
 
 ## 仓库结构规范
 
@@ -18,11 +18,16 @@ ai-under-the-hood/
 ├── README.md
 ├── LICENSE
 └── episodes/
-    └── ep01-mcp-apps/
+    ├── ep01-mcp-apps/
+    │   ├── README.md                        # 本期总览与快速导航
+    │   ├── 01-architecture-blueprint/       # 高清三层架构图 + 分工详解
+    │   ├── 02-jsonrpc-cheatsheet/           # 6 个核心 JSON-RPC 方法速查卡 + 报文示例
+    │   └── 03-minimal-demo-and-checklist/   # 可运行最小 Demo + 国内上手路线 + 安全 Checklist
+    └── ep02-harness-engineering/
         ├── README.md                        # 本期总览与快速导航
-        ├── 01-architecture-blueprint/       # 高清三层架构图 + 分工详解
-        ├── 02-jsonrpc-cheatsheet/           # 6 个核心 JSON-RPC 方法速查卡 + 报文示例
-        └── 03-minimal-demo-and-checklist/   # 可运行最小 Demo + 国内上手路线 + 安全 Checklist
+        ├── 01-panoramic-architecture/       # 全景关系高清图 + 分层详解 + Mermaid 源码
+        ├── 02-five-components-cheatsheet/   # 5 大组件高清速查卡 + 避坑与减法实测
+        └── 03-minimal-agents-md-template/   # 极简 AGENTS.md 模板 + 可运行 gate.py 门禁脚本
 ```
 
 ## 开源协议
