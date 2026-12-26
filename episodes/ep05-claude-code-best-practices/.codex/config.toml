@@ -1,0 +1,23 @@
+# .codex/config.toml — OpenAI Codex CLI Production Baseline (Dec 2026)
+# Commit this project baseline to Git so sandbox & approval changes are PR-reviewed.
+
+model = "gpt-6.1-sol"
+
+# OS-level sandbox: macOS Seatbelt / Linux Landlock+seccomp
+# workspace-write keeps outbound network OFF by default and protects .git/.codex/.agents read-only.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+# Store CLI & MCP credentials in OS Keychain (never plaintext dotfiles)
+cli_auth_credentials_store = "keyring"
+mcp_oauth_credentials_store = "keyring"
+
+[tools]
+# Use OpenAI cached search index by default to reduce live prompt-injection surface
+web_search = "cached"
+
+[experimental_network]
+enabled = false
+allow_local_binding = true
+denied_domains = ["pastebin.com"]
+allowed_domains = ["registry.npmjs.org", "github.com"]

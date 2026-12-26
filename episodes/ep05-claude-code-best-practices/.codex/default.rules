@@ -1,0 +1,20 @@
+# .codex/default.rules — Starlark Prefix Rules for Safe Read-Only Commands
+# Lets routine inspection run smoothly while keeping destructive commands blocked or gated.
+
+prefix_rule(
+    pattern = ["gh", "pr", ["view", "list", "diff", "checks"]],
+    decision = "allow",
+    justification = "Allow read-only GitHub PR inspection via gh CLI.",
+)
+
+prefix_rule(
+    pattern = ["git", ["status", "diff", "log", "branch"]],
+    decision = "allow",
+    justification = "Allow read-only Git inspection commands.",
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f"]],
+    decision = "deny",
+    justification = "Block force-push deterministically; never rely on prompt reminders.",
+)
